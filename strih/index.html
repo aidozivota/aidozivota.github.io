@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI střih videí – AI do života</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#faf9f6;color:#1d1d1f;line-height:1.55}main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}h1{font-size:2.2rem;line-height:1.2;margin:0 0 .5rem}p{font-size:1.1rem;margin:0 0 1rem}a{color:#0b5cad}.pod{color:#5c5c61}.ramecek{background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1rem 1.15rem;margin:1.5rem 0}.ramecek p{margin:0;font-size:1rem}button{font:inherit;font-weight:600;font-size:1.05rem;background:#1d1d1f;color:#fff;border:0;border-radius:10px;padding:.8rem 1.3rem;cursor:pointer;margin:.5rem 0 1rem}button.ok{background:#1a7f37}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.5;background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1.15rem;margin:0}ul{font-size:1.2rem;padding-left:1.2rem}.zpet{font-size:1rem;margin-bottom:1.5rem}@media (prefers-color-scheme:dark){body{background:#161618;color:#f2f2f2}a{color:#7db8ff}.pod{color:#a5a5ab}.ramecek,pre{background:#1f1f22;border-color:#3a3a3f}button{background:#f2f2f2;color:#161618}button.ok{background:#3fb950;color:#161618}}</style>
+</head>
+<body>
+<main>
+<p class="zpet"><a href="/">← AI do života</a></p>
+<h1>AI střih videí</h1>
+<p class="pod">Prompt k videu z Instagramu @aidozivota</p>
+<div class="ramecek"><p><strong>Co potřebuješ:</strong> Claude Code v počítači (aplikace Claude, záložka Code) a placený tarif Claude (Pro nebo Max). V obyčejném chatu ani v telefonu to nefunguje. Vyzkoušeno na Macu, na Windows zatím ne.</p></div>
+<p>Zkopíruj prompt a vlož ho do Claude Code. Claude se tě nejdřív na pár věcí zeptá a pak všechno připraví.</p>
+<button id="kopirovat" type="button">Zkopírovat prompt</button>
+<pre id="prompt">Chci, abys mi v tomhle počítači připravil jednoduchou dílnu na střih krátkých videí na výšku (Instagram Reels, YouTube Shorts) a pak mi s ní stříhal videa. Točím telefonem a mluvím k tomu. Nejsem programátor, takže mluv česky, jednoduše a bez odborných výrazů. Když něco potřebuješ ode mě, napiš mi přesně, kam mám kliknout nebo co potvrdit.
+
+## Krok 1: Nejdřív se mě zeptej
+
+Než cokoli nainstaluješ nebo vytvoříš, polož mi tyhle otázky (najednou, s navrženou odpovědí u každé) a počkej na odpovědi:
+
+1. Kde chci mít složku na střih a jak se má jmenovat? (návrh: Dokumenty / Střih videí)
+2. Jakým jazykem ve videích mluvím? (návrh: česky)
+3. Chci do videa vypálit titulky? Jestli ano, raději velké uprostřed dole, nebo menší?
+4. Chci video zrychlit? (návrh: 1,2×, mluvené slovo pak zní svižněji)
+5. Chci nahoře krátký nápis s tématem videa? Jestli ano, jakou barvu má mít pruh a písmo?
+6. Jak dlouhé má být hotové video? (návrh: 60 až 90 vteřin, nikdy přes 3 minuty)
+7. Objevuje se v mých videích něco, co nemá být vidět (jména, e-maily, čísla účtů)? Když ano, budeš se mě před dokončením každého videa ptát, co zakrýt.
+
+## Krok 2: Zjisti, co v počítači je
+
+Sám zjisti, jaký mám systém (Mac nebo Windows) a jestli už mám nainstalované ffmpeg a whisper-cpp (program na přepis řeči). Výsledek mi řekni jednou větou. Co už nainstalované je, znovu neinstaluj.
+
+## Krok 3: Nainstaluj, co chybí
+
+Napiš mi krátký seznam toho, co se chystáš nainstalovat a kolik místa to zhruba zabere, a počkej na moje „ano“. Potom:
+
+- Na Macu použij Homebrew. Když chybí, proveď mě jeho instalací (bude chtít heslo k počítači, to zadávám já, ne ty). Nainstaluj ffmpeg (verzi, která umí vypalovat titulky, tedy s podporou libass a drawtext; když ji běžný balíček nemá, použij ffmpeg-full) a whisper-cpp.
+- Na Windows použij winget a stejné dva programy. Upozorni mě, že postup byl zkoušený jen na Macu.
+- Stáhni model pro přepis řeči, který dobře zvládá můj jazyk (large-v3-turbo; když je počítač slabý nebo má málo místa, navrhni menší a řekni, že přepis bude horší).
+- Po instalaci ověř, že oba programy opravdu fungují, na krátké zkoušce. Když se něco nepovede, zkus to opravit sám a teprve potom se ptej mě.
+
+Neinstaluj nic jiného, nic neplať a nezakládej žádné účty.
+
+## Krok 4: Vytvoř složky
+
+Ve složce, kterou jsem vybral, vytvoř:
+
+- 1_Ke střihu (sem budu dávat natočená videa)
+- 2_Rozpracováno
+- 3_Hotová videa
+- 4_Archiv záznamů
+- nastroje (sem ulož skript a moje nastavení)
+
+## Krok 5: Napiš skript na střih
+
+Do složky nastroje napiš skript (v Pythonu, bez doinstalovávání knihoven), který z jednoho videa udělá hotové video. Těžkou práci má dělat skript, ty čti jen text přepisu, ať se zbytečně nespotřebovává můj limit. Skript má umět:
+
+1. Přepsat řeč na text s časy po slovech a uložit přepis.
+2. Najít pauzy a hluchá místa a vystřihnout je.
+3. Vystřihnout úseky, které mu označíš (přeřeky, opakování, vata).
+4. Zrychlit video podle mého nastavení, aniž by se změnila výška hlasu.
+5. Vypálit titulky podle přepisu, po krátkých kouscích (2 až 4 slova), dobře čitelné na telefonu.
+6. Přidat nahoru nápis s tématem, pokud ho chci.
+7. Uložit video na výšku 1080×1920, 30 snímků za vteřinu, H.264, zvuk AAC, tak aby šlo nahrát na Instagram.
+8. Nikdy nepřepsat ani nesmazat původní záznam.
+
+Moje odpovědi z kroku 1 ulož do souboru s nastavením ve složce nastroje, ať se nemusíš ptát znovu.
+
+## Krok 6: Zkouška
+
+Popros mě, ať dám jedno video do složky 1_Ke střihu. Pak:
+
+1. Přepiš ho a přečti si přepis. Oprav zjevné chyby přepisu (jména, cizí slova).
+2. Navrhni mi krátce, co vystřihneš a proč, jak bude znít první věta a jaký nápis dáš nahoru. První tři vteřiny musí zaujmout.
+3. Po mém „ano“ udělej video a řekni mi, kde ho najdu a jak je dlouhé.
+4. Zeptej se, co chci změnit, a uprav to.
+
+Hotové video ulož do 3_Hotová videa, původní záznam přesuň do 4_Archiv záznamů.
+
+## Krok 7: Na závěr
+
+Napiš mi tři věty: co je kde uložené, co mám příště udělat (dát video do 1_Ke střihu a napsat ti „sestříhej nové video“) a jak nastavení změnit. Ulož si do této složky poznámku s postupem (soubor CLAUDE.md), ať příště víš, jak pracovat, i když začnu nový rozhovor.
+
+## Pravidla po celou dobu
+
+- Nic nemaž bez mého souhlasu.
+- Pracuj jen ve složce, kterou jsem vybral, a v místech nutných pro instalaci.
+- Nikam nic neodesílej a nezveřejňuj.
+- Když si něčím nejsi jistý, zeptej se. Když něco nejde, řekni to rovnou a navrhni jinou cestu.</pre>
+</main>
+<script>
+(function(){
+var t=document.getElementById("kopirovat"),p=document.getElementById("prompt"),cas;
+function hotovo(){t.textContent="Zkopírováno";t.className="ok";clearTimeout(cas);cas=setTimeout(function(){t.textContent="Zkopírovat prompt";t.className=""},2500)}
+function nahradni(){var a=document.createElement("textarea");a.value=p.textContent;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))hotovo()}catch(e){}document.body.removeChild(a)}
+t.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(hotovo,nahradni)}else{nahradni()}});
+})();
+</script>
+</body>
+</html>
