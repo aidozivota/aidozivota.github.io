@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI zveřejňuje moje videa na Instagram – AI do života</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#faf9f6;color:#1d1d1f;line-height:1.55}main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}h1{font-size:2.2rem;line-height:1.2;margin:0 0 .5rem}p{font-size:1.1rem;margin:0 0 1rem}a{color:#0b5cad}.pod{color:#5c5c61}.ramecek{background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1rem 1.15rem;margin:1.5rem 0}.ramecek p{margin:0;font-size:1rem}.ramecek p+p{margin-top:.6rem}button{font:inherit;font-weight:600;font-size:1.05rem;background:#1d1d1f;color:#fff;border:0;border-radius:10px;padding:.8rem 1.3rem;cursor:pointer;margin:.5rem 0 1rem}button.ok{background:#1a7f37}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.5;background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1.15rem;margin:0}ul{font-size:1.2rem;padding-left:1.2rem}.zpet{font-size:1rem;margin-bottom:1.5rem}@media (prefers-color-scheme:dark){body{background:#161618;color:#f2f2f2}a{color:#7db8ff}.pod{color:#a5a5ab}.ramecek,pre{background:#1f1f22;border-color:#3a3a3f}button{background:#f2f2f2;color:#161618}button.ok{background:#3fb950;color:#161618}}</style>
+</head>
+<body>
+<main>
+<p class="zpet"><a href="/">← AI do života</a></p>
+<h1>AI zveřejňuje moje videa na Instagram</h1>
+<p class="pod">Prompt k videu z Instagramu @aidozivota</p>
+<div class="ramecek"><p><strong>Pro koho:</strong> Claude Code v počítači (aplikace Claude, záložka Code). Vyzkoušený postup je z Macu. Potřebuješ instagramový účet typu Tvůrce nebo Firma a účet na Facebooku (bez něj se u Mety nedá zaregistrovat jako vývojář).</p><p><strong>Počítej s:</strong> jednou až dvěma hodinami. Tohle je nejnáročnější prompt ze všech.</p><p>Vychází z vlastního napojení účtu. Od nuly na cizím účtu zatím nezkoušeno a nastavení u Mety se často mění. Zkopíruj prompt a vlož ho do Claude Code.</p></div>
+<button id="kopirovat" type="button">Zkopírovat prompt</button>
+<pre id="prompt">Chci, abys uměl zveřejňovat moje videa (reels) na můj Instagram i s popiskem, a to oficiální cestou přes rozhraní Instagramu, bez sdílení hesla a bez cizích služeb. Zveřejnit smíš vždy jen to, co ti výslovně schválím. Nejsem programátor. Mluv česky, jednoduše a bez odborných výrazů. Když musím něco udělat já, napiš mi přesně, kam kliknout a co kam vložit, vždy jeden krok najednou.
+
+## Krok 1: Nejdřív se mě zeptej
+
+Polož mi tyhle otázky (najednou, s navrženou odpovědí u každé) a počkej na odpovědi:
+
+1. Jak se jmenuje můj instagramový účet a je to účet Tvůrce nebo Firma? Jestli je osobní, proveď mě přepnutím, nebo mi řekni, že to bez toho nejde.
+2. Mám účet na Facebooku, kterým se můžu u Mety zaregistrovat jako vývojář? Na instagramovém profilu se to neprojeví.
+3. Kde v počítači jsou hotová videa a kde chci mít popisky?
+4. Chci jen zveřejňovat, nebo i číst komentáře a čísla (zhlédnutí, dosah)? (návrh: začít jen zveřejňováním)
+5. Jak ti budu zveřejnění schvalovat? (návrh: napíšu „ano, zveřejni“ a název videa)
+6. Kde v počítači chci mít složku s nástroji a evidencí?
+
+## Krok 2: Nastuduj si aktuální postup dřív, než začneme klikat
+
+- Přečti si aktuální oficiální dokumentaci Mety k Instagram API pro zveřejňování obsahu, včetně poznámek o změnách a přechodu na nový způsob přihlášení. Dokumentace bývá pozadu za tím, co je vidět v nastavení aplikace, tak počítej s rozdíly.
+- Než začneme, napiš mi celý plán v bodech: co budu dělat já, co ty, co se bude zakládat a kde budu muset něco potvrdit. Počkej na moje „ano“.
+- Zjisti z dokumentace a řekni mi: jaké parametry musí video splňovat, kolik příspěvků denně rozhraní dovolí a jak dlouho platí přístupový klíč.
+
+## Krok 3: Registrace a aplikace u Mety (dělám já, ty mě vedeš)
+
+- Proveď mě registrací vývojáře u Mety. Přihlášení, heslo a ověření telefonem dělám já.
+- Proveď mě založením aplikace s produktem Instagram. Vyber nejužší variantu, která stačí pro správu vlastního účtu.
+- Když Meta bude chtít firemní portfolio (Business portfolio), vysvětli mi, co to je, zeptej se na kontaktní e-mail, neodhaduj ho, a založ ho až po mém „ano“.
+- Připoj můj instagramový účet k aplikaci tak, jak to aktuální dokumentace pro vlastní účet popisuje.
+- Žádej jen oprávnění, která potřebujeme: základní přístup a zveřejňování obsahu. Komentáře a statistiky jen když jsem je chtěl. Nic kolem reklam.
+
+## Krok 4: Přístupový klíč
+
+- Klíč (token) vytvořím já kliknutím v nastavení aplikace. Zobrazí se jen jednou. Ty ho nikdy nečti, nevypisuj, neukládej do souboru ani do rozhovoru.
+- Klíč si uložím sám do úložiště hesel v počítači. Na Macu mě proveď takhle, přesně v tomto pořadí:
+  1. Do Terminálu vložím příkaz, který mi připravíš ve tvaru `security add-generic-password -U -a JMENO -s NAZEV-ig-token -w` a hned zmáčknu Enter. Terminál se zeptá na heslo a čeká.
+  2. Teprve teď v prohlížeči zkopíruju klíč.
+  3. V Terminálu dám Cmd+V a Enter, a na druhou výzvu znovu Cmd+V a Enter. Při vkládání se nic nezobrazuje, to je správně.
+- Ověř, že klíč funguje, neškodným dotazem na jméno mého účtu. Okno s klíčem mi připomeň nezavírat, dokud ověření neprojde.
+
+## Krok 5: Nástroj na zveřejňování
+
+Do složky s nástroji napiš skript (Python, bez doinstalovávání knihoven), který:
+
+1. Čte klíč jen z úložiště hesel a nikdy ho nevypisuje.
+2. Umí ověřit přístup.
+3. Před nahráním zkontroluje, že video splňuje parametry z dokumentace, a řekne, co je špatně.
+4. Nahraje video s popiskem ze souboru, počká na zpracování u Instagramu a teprve potom zveřejní.
+5. Má zkušební režim „jen nahrát, nezveřejnit“.
+6. Zapíše každé zveřejnění do evidence: datum, název souboru, odkaz na příspěvek.
+7. Když nahrání selže, řekne proč a nic nezveřejní napůl.
+
+Když Instagram nahrání přímo ze souboru odmítne a bude chtít video na veřejné adrese, neposílej ho na žádné cizí úložiště bez mého výslovného souhlasu. Řekni mi, jaké jsou možnosti.
+
+## Na co jsme sami narazili (prosinec 2026, ověř, jestli to ještě platí)
+
+Tohle jsou zkušenosti z jednoho skutečného zavádění. Ber je jako nápovědu, kde čekat potíže, ne jako jistotu:
+
+- Nově založená aplikace už nemusí nabízet starší jednoduché přihlášení přes Instagram. U nás šlo jen novější sjednocené přihlášení a to vyžadovalo, aby aplikaci vlastnilo firemní portfolio. Ověření firmy potřeba nebylo.
+- Instagramový účet se k aplikaci přidával pozvánkou, kterou jsem musel přijmout na webu Instagramu.
+- Tlačítko pro vytvoření klíče otevíralo vyskakovací okno, které jsem musel proklikat já. Klíč se ukázal jen jednou.
+- V nastavení oprávnění se samy objevily položky kolem reklam. Odeber je, nepotřebujeme je.
+- Nahrání delšího videa přímo ze souboru občas selhalo s chybou zpracování, i když krátká videa prošla. Někdy rozhraní vrátilo chybu, a video se přitom zpracovalo. Proto si skript má stav vždy ověřit dotazem, ne věřit první odpovědi, a nesmí kvůli tomu zveřejnit dvakrát.
+- Čísla o zhlédnutích a dosahu chtějí zvláštní oprávnění ke statistikám. Když ho klíč nemá, rozhraní vrátí chybu o chybějícím oprávnění a je potřeba vytvořit nový klíč.
+- Zprávy přes rozhraní fungují, až když je v aplikaci Instagram v nastavení zpráv povolen přístup pro připojené nástroje.
+- Nový reel má první hodiny nižší rozlišení, vyšší přibude až později. Není to chyba souboru, video kvůli tomu znovu nepřevádět.
+
+## Krok 6: Zkouška
+
+1. Ověř přístup.
+2. Nahraj zkušební video ve zkušebním režimu, bez zveřejnění, a ukaž mi, že ho Instagram přijal.
+3. První ostré zveřejnění udělej až poté, co ti napíšu přesně, které video a s jakým popiskem. Popisek mi před tím ukaž celý.
+4. Pošli mi odkaz na zveřejněný příspěvek a zkontroluj, že je vidět.
+
+## Krok 7: Na závěr
+
+Napiš mi krátce: jak ti příště zadat zveřejnění, kde je evidence, kdy klíč vyprší a jak ho obnovit, jak přístup zrušit (smazání klíče a aplikace) a co umíš a neumíš (například že popisek už zveřejněného příspěvku přes rozhraní změnit nejde). Ulož si do složky poznámku s postupem (soubor CLAUDE.md).
+
+## Pravidla po celou dobu
+
+- Nikdy nic nezveřejňuj bez mého výslovného „ano“ ke konkrétnímu videu a popisku. Souhlas z jednoho videa neplatí pro další.
+- Hesla, ověřovací kódy a klíče zadávám vždy já. Moje heslo k Instagramu nepotřebuješ a nechtěj ho.
+- Nic neplať a nezakládej bez mého „ano“. Reklamní účty a platební údaje nevyplňuj.
+- Nepoužívej neoficiální nástroje, které se přihlašují mým heslem nebo slibují sledující. Hrozí za ně omezení účtu.
+- Když si něčím nejsi jistý nebo se nastavení u Mety liší od dokumentace, zastav se a řekni mi to.</pre>
+</main>
+<script>
+(function(){
+var t=document.getElementById("kopirovat"),p=document.getElementById("prompt"),cas;
+function hotovo(){t.textContent="Zkopírováno";t.className="ok";clearTimeout(cas);cas=setTimeout(function(){t.textContent="Zkopírovat prompt";t.className=""},2500)}
+function nahradni(){var a=document.createElement("textarea");a.value=p.textContent;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))hotovo()}catch(e){}document.body.removeChild(a)}
+t.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(hotovo,nahradni)}else{nahradni()}});
+})();
+</script>
+</body>
+</html>
