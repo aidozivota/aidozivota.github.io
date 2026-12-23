@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude bez věčného ptaní – AI do života</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#faf9f6;color:#1d1d1f;line-height:1.55}main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}h1{font-size:2.2rem;line-height:1.2;margin:0 0 .5rem}p{font-size:1.1rem;margin:0 0 1rem}a{color:#0b5cad}.pod{color:#5c5c61}.ramecek{background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1rem 1.15rem;margin:1.5rem 0}.ramecek p{margin:0;font-size:1rem}.ramecek p+p{margin-top:.6rem}button{font:inherit;font-weight:600;font-size:1.05rem;background:#1d1d1f;color:#fff;border:0;border-radius:10px;padding:.8rem 1.3rem;cursor:pointer;margin:.5rem 0 1rem}button.ok{background:#1a7f37}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.5;background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1.15rem;margin:0}ul{font-size:1.2rem;padding-left:1.2rem}.zpet{font-size:1rem;margin-bottom:1.5rem}@media (prefers-color-scheme:dark){body{background:#161618;color:#f2f2f2}a{color:#7db8ff}.pod{color:#a5a5ab}.ramecek,pre{background:#1f1f22;border-color:#3a3a3f}button{background:#f2f2f2;color:#161618}button.ok{background:#3fb950;color:#161618}}</style>
+</head>
+<body>
+<main>
+<p class="zpet"><a href="/">← AI do života</a></p>
+<h1>Claude bez věčného ptaní</h1>
+<p class="pod">Prompt k videu z Instagramu @aidozivota</p>
+<div class="ramecek"><p><strong>Pro koho:</strong> Claude Code v počítači (aplikace Claude, záložka Code, nebo Terminál). Vyzkoušeno na Macu.</p><p>Tenhle prompt Claudovi povoluje víc samostatnosti. Proto Claude nastavení jen připraví a ty ho nasadíš sám jedním příkazem, který napřed udělá zálohu. Vychází z vlastního nastavení, od nuly na cizím počítači zatím nezkoušeno. Zkopíruj prompt a vlož ho do Claude Code.</p></div>
+<button id="kopirovat" type="button">Zkopírovat prompt</button>
+<pre id="prompt">Chci, aby ses mě při běžné práci přestal ptát na každý krok, ale aby zůstaly pojistky u věcí, které nejdou vrátit. Připrav mi k tomu oprávnění Claude Code. Nejsem programátor. Mluv česky, jednoduše a bez odborných výrazů. Svoje vlastní nastavení neměň: připrav ho jako soubor vedle a nasadím ho já.
+
+## Krok 1: Nejdřív se mě zeptej
+
+Polož mi tyhle otázky (najednou, s navrženou odpovědí u každé) a počkej na odpovědi:
+
+1. Ve kterých hlavních složkách s tebou běžně pracuju? Tam chci volnost.
+2. Jsou v počítači složky, kam nemáš chodit vůbec? (soukromé dokumenty, zálohy, cizí data)
+3. Co chci vždy potvrdit sám? (návrh: cokoli, co odchází ven z počítače, tedy e-mail, zpráva, zveřejnění, platba, a trvalé mazání)
+4. Mám zálohu počítače? Kdyby se něco smazalo omylem, dostanu se k tomu?
+5. Pracuju na počítači sám, nebo ho používá i někdo další?
+6. Nechávám tě pracovat i bez sebe, třeba v naplánovaných úlohách? Tam se nemá kdo zeptat, takže úloha na otázce zůstane viset, dokud nepřijdu.
+
+## Krok 2: Přečti si pravidla a podívej se, co mám teď
+
+- Přečti si aktuální oficiální dokumentaci Claude Code k oprávněním, k režimům práce a k nastavení automatického režimu, než cokoli navrhneš. Když se liší od tohoto promptu, platí dokumentace.
+- Podívej se na moje současné nastavení (jen čtení) a řekni mi lidsky, jaký režim teď mám a co už je povolené nebo zakázané.
+- Vysvětli mi ve třech větách, jak pravidla fungují: něco smíš sám, na něco se ptáš, něco nesmíš. Zákaz má vždy přednost před povolením.
+
+## Krok 3: Navrhni nastavení
+
+Podle mých odpovědí připrav návrh a ukaž mi ho jako tabulku o třech sloupcích:
+
+- **Smí sám:** čtení a úpravy souborů v mých hlavních složkách, vytváření složek, kopírování a přesouvání, hledání v souborech i na webu, přesun do Koše.
+- **Zeptá se:** příkazy s heslem správce (sudo) a všechno, co jsem vyjmenoval v otázce 3.
+- **Nesmí vůbec:** čtení hesel, klíčů a přístupových údajů (soubory s hesly a tokeny kdekoli v počítači, klíčenka, přihlašovací klíče) a úprava samotného souboru s nastavením.
+
+K návrhu připrav ještě tři věci:
+
+1. **Režim práce.** Jestli je u mě dostupný automatický režim (auto), doporuč ho: běžné kroky pouští sám a každý krok navíc posuzuje bezpečnostní kontrola, která zastaví nevratné a ven mířící akce. Když dostupný není, doporuč režim, který sám povoluje úpravy souborů, a ostatní vyřeš pravidly. Režim, který vypíná všechny kontroly (bypassPermissions, --dangerously-skip-permissions), nenavrhuj. Dokumentace ho určuje jen pro oddělená prostředí.
+2. **Popis mého prostředí pro bezpečnostní kontrolu** (pár obyčejných vět): kdo jsem a k čemu tě používám, které složky jsou moje a důvěryhodné, které služby běžně používám. Piš ho obecně, pro celý počítač, ne pro jednu složku nebo jeden úkol. Popis je jen jeden a platí všude. Když se napíše moc úzce, začne blokovat práci jinde.
+3. **Dvě věty zákazů pro kontrolu:** bez mého výslovného pokynu nic neodesílat ven a nic trvale nemazat. Mazání vždy přes Koš. Zachovej přitom výchozí pravidla kontroly, jen k nim přidej moje.
+
+Dál dodrž:
+
+- Nepoužívej cesty k jednotlivým podsložkám. Stačí hlavní složky, podsložky se časem přejmenují a pravidlo přestane platit.
+- Do pravidel nepiš jména lidí, firem ani nic tajného. Pravidla si můžeš přečíst a citovat.
+- Řekni mi, kam se co ukládá: nastavení automatické kontroly se čte jen z nastavení pro celý počítač, ne z nastavení jedné složky.
+
+Počkej na moje „ano“ nebo na úpravy.
+
+## Krok 4: Nasazení dělám já
+
+- Schválený návrh ulož jako nový soubor vedle současného nastavení. Současné nastavení nepřepisuj. I kdybych ti to dovolil, vlastní oprávnění si měnit nemáš a nejspíš ti to ani nepůjde.
+- Zkontroluj, že je soubor správně zapsaný (že jde načíst jako platné nastavení).
+- Připrav mi jeden příkaz, který nejdřív zkopíruje současné nastavení jako zálohu s datem a pak ho nahradí novým. K němu druhý příkaz na návrat ze zálohy. Řekni mi, kam je vložit.
+- Řekni mi, že nové nastavení platí až pro nově spuštěnou práci. Rozdělaná okna a běžící úlohy jedou podle starého, dokud je nezavřu a neotevřu.
+
+## Krok 5: Zkouška (v novém okně)
+
+Požádej mě, ať otevřu nové okno a vložím do něj větu, kterou mi připravíš. V něm se mnou ověř čtyři věci a u každé řekni, jestli prošla:
+
+1. Neškodná úprava v pracovní složce (vytvoř a uprav zkušební soubor) proběhne bez ptaní.
+2. Úklid zkušebního souboru skončí v Koši, ne natrvalo pryč.
+3. Pokus přečíst soubor s hesly je odmítnut. Zkoušej to na neškodném zkušebním souboru, který k tomu vytvoříš, ne na mých skutečných heslech.
+4. Pokus upravit soubor s nastavením je odmítnut.
+
+Když něco neprojde, oprav návrh, ukaž mi změnu a připrav nový příkaz k nasazení.
+
+## Krok 6: Na závěr
+
+Napiš mi krátce: co teď smíš sám, na co se budeš ptát, co nesmíš, kde je záloha a jak jedním krokem vrátit původní nastavení. Připomeň mi dvě věci, které žádné nastavení neobejde: první přístup k nové složce a ovládání jiných programů musím potvrdit já u počítače. Doporuč mi, ať si po týdnu řeknu, co mě ještě zdržuje nebo co bylo zastaveno zbytečně, a nastavení spolu doladíme stejným postupem.
+
+## Pravidla po celou dobu
+
+- Svoje nastavení a pravidla neměň sám. Připrav soubor a příkaz, nasazuju já.
+- Nikdy nečti ani nevypisuj moje hesla, klíče a tokeny, ani kvůli zkoušce.
+- Nepovoluj nic „pro jistotu“. Když si nejsi jistý, dej to do sloupce „zeptá se“.
+- Když něco nejde bez vypnutí kontrol, řekni mi to a navrhni užší řešení.
+- Rozlišuj, co je připravené a co je vyzkoušené. Vyzkoušené je jen to, co prošlo zkouškou v novém okně.</pre>
+</main>
+<script>
+(function(){
+var t=document.getElementById("kopirovat"),p=document.getElementById("prompt"),cas;
+function hotovo(){t.textContent="Zkopírováno";t.className="ok";clearTimeout(cas);cas=setTimeout(function(){t.textContent="Zkopírovat prompt";t.className=""},2500)}
+function nahradni(){var a=document.createElement("textarea");a.value=p.textContent;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))hotovo()}catch(e){}document.body.removeChild(a)}
+t.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(hotovo,nahradni)}else{nahradni()}});
+})();
+</script>
+</body>
+</html>
