@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vlastní stránka zdarma, o kterou se stará Claude – AI do života</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#faf9f6;color:#1d1d1f;line-height:1.55}main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}h1{font-size:2.2rem;line-height:1.2;margin:0 0 .5rem}p{font-size:1.1rem;margin:0 0 1rem}a{color:#0b5cad}.pod{color:#5c5c61}.ramecek{background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1rem 1.15rem;margin:1.5rem 0}.ramecek p{margin:0;font-size:1rem}.ramecek p+p{margin-top:.6rem}button{font:inherit;font-weight:600;font-size:1.05rem;background:#1d1d1f;color:#fff;border:0;border-radius:10px;padding:.8rem 1.3rem;cursor:pointer;margin:.5rem 0 1rem}button.ok{background:#1a7f37}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.5;background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1.15rem;margin:0}ul{font-size:1.2rem;padding-left:1.2rem}.zpet{font-size:1rem;margin-bottom:1.5rem}@media (prefers-color-scheme:dark){body{background:#161618;color:#f2f2f2}a{color:#7db8ff}.pod{color:#a5a5ab}.ramecek,pre{background:#1f1f22;border-color:#3a3a3f}button{background:#f2f2f2;color:#161618}button.ok{background:#3fb950;color:#161618}}</style>
+</head>
+<body>
+<main>
+<p class="zpet"><a href="/">← AI do života</a></p>
+<h1>Vlastní stránka zdarma, o kterou se stará Claude</h1>
+<p class="pod">Prompt k videu z Instagramu @aidozivota</p>
+<div class="ramecek"><p><strong>Pro koho:</strong> Claude Code v počítači (aplikace Claude, záložka Code). Vyzkoušený postup je z Macu, Windows nevyzkoušeno.</p><p>Vychází z toho, jak vznikla tahle stránka. Od nuly na cizím počítači zatím nezkoušeno. Zkopíruj prompt a vlož ho do Claude Code.</p></div>
+<button id="kopirovat" type="button">Zkopírovat prompt</button>
+<pre id="prompt">Chci mít jednoduchou vlastní webovou stránku zdarma na GitHub Pages a chci, aby ses o ni staral ty: abys na ni uměl sám přidávat a měnit texty, aniž bych se já pokaždé někam přihlašoval. Nejsem programátor. Mluv česky, jednoduše a bez odborných výrazů. Když něco musím udělat já, napiš mi přesně, kam kliknout a co kam vložit, vždy jen jeden krok najednou.
+
+## Krok 1: Nejdřív se mě zeptej
+
+Než cokoli uděláš, polož mi tyhle otázky (najednou, s navrženou odpovědí u každé) a počkej na odpovědi:
+
+1. K čemu má stránka sloužit a co na ní má být jako první? (například seznam návodů, vizitka, podklady pro sledující)
+2. Jaké uživatelské jméno chci na GitHubu? Bude součástí adresy stránky: jmeno.github.io. Jestli nechci, aby v adrese bylo moje skutečné jméno, navrhni mi neutrální.
+3. Už účet na GitHubu mám, nebo ho teprve založím?
+4. Kde v počítači chci mít složku s kopií stránky? (návrh: Dokumenty / Moje stránka)
+5. Má se stránka ukazovat ve vyhledávačích, nebo ji mají najít jen lidé, kterým pošlu odkaz? (návrh: jen přes odkaz)
+6. Smí na stránce být moje jméno a kontakt, nebo má zůstat anonymní? (návrh: anonymní)
+
+## Krok 2: Účet na GitHubu (dělám já, ty mě vedeš)
+
+Účet si zakládám sám. Heslo, ověření „nejsem robot“ a kód z e-mailu za mě nikdy nevyplňuj a neptej se mě na ně.
+
+- Jestli umíš ovládat prohlížeč, otevři mi stránku github.com/signup a řekni, co mám vyplnit. Jestli neumíš, pošli mi odkaz a veď mě slovy.
+- Počkej, až napíšu, že je účet založený a jsem přihlášený.
+
+## Krok 3: Úložiště pro stránku
+
+Stránka potřebuje veřejné úložiště (repozitář), které se jmenuje přesně „moje-uzivatelske-jmeno.github.io“, malými písmeny.
+
+- Připrav mi jeho založení: název, viditelnost Public, zapnuté „Add a README“. Jestli umíš ovládat prohlížeč, formulář předvyplň a poslední tlačítko „Create repository“ nech na mně. Jinak mě proveď po krocích.
+- Vysvětli mi jednou větou, že veřejné úložiště znamená, že soubory stránky uvidí kdokoli, a že to u bezplatné stránky jinak nejde.
+
+## Krok 4: Trvalý přístup bez přihlašování
+
+Abys mohl stránku měnit sám, potřebuješ přístupový klíč. Nastav ho co nejúžeji:
+
+- Typ „fine-grained personal access token“, přístup jen k tomuhle jednomu úložišti, oprávnění jen „Contents: Read and write“ (povinné „Metadata“ se přidá samo).
+- Zeptej se mě, jestli chci platnost bez vypršení (pohodlnější), nebo omezenou třeba na 90 dní (bezpečnější, ale budu ji obnovovat). Řekni mi, co doporučuje GitHub.
+- Klíč vytvořím já kliknutím na „Generate token“. Ty ho nikdy nečti, nevypisuj, neukládej do souboru ani do rozhovoru a nechtěj, abych ti ho sem vložil.
+- Klíč si uložím sám do bezpečného úložiště hesel v počítači. Na Macu mě proveď takhle, přesně v tomto pořadí:
+  1. Do Terminálu vložím příkaz, který mi připravíš ve tvaru `security add-generic-password -U -a JMENO -s NAZEV-github-token -w` a hned zmáčknu Enter. Terminál se zeptá na heslo a čeká.
+  2. Teprve teď v prohlížeči zkopíruju klíč.
+  3. V Terminálu dám Cmd+V a Enter, a na druhou výzvu znovu Cmd+V a Enter. Při vkládání se nic nezobrazuje, to je správně.
+- Na Windows použij Správce pověření a upozorni mě, že tenhle postup byl zkoušený jen na Macu.
+- Potom ověř, že klíč funguje. Když nefunguje, zjisti proč (nejčastěji se uložilo něco jiného než klíč) a proveď mě opravou. Klíč je v prohlížeči vidět jen jednou, tak mi připomeň, ať okno nezavírám, dokud ověření neprojde.
+
+## Krok 5: Složka a nástroj na nahrávání
+
+- Ve složce, kterou jsem vybral, vytvoř podsložku se soubory stránky a podsložku nastroje.
+- Do nastroje napiš malý skript (Python, bez doinstalovávání knihoven), který nahraje změněné soubory ze složky stránky na GitHub. Klíč si čte jen z úložiště hesel a nikdy ho nevypisuje. Má umět ověřit přístup, nahrát změny a říct, co se změnilo.
+- Přidej prázdný soubor .nojekyll, aby GitHub stránky zobrazoval tak, jak jsou.
+
+## Krok 6: První stránka
+
+- Navrhni mi krátký text úvodní stránky podle mých odpovědí a ukaž mi ho. Zveřejni ho až po mém „ano“.
+- Stránka má být čitelná na telefonu i na počítači, ve světlém i tmavém režimu, bez sledovacích skriptů a bez cizích knihoven.
+- Podle mé odpovědi z kroku 1 zakaž nebo povol vyhledávače a nedávej na stránku moje jméno ani kontakt, pokud jsem to nepovolil.
+- Po nahrání ověř, že se stránka na adrese https://moje-jmeno.github.io opravdu načítá, a pošli mi odkaz. První zobrazení může pár minut trvat.
+
+## Krok 7: Na závěr
+
+Napiš mi krátce: jakou má stránka adresu, kde je v počítači její kopie, jak ti mám příště říct o změnu (například „přidej na stránku tenhle text“) a jak klíč zrušit, kdybych chtěl přístup odebrat. Ulož si do složky poznámku s postupem (soubor CLAUDE.md), ať příště víš, jak pracovat, i když začnu nový rozhovor.
+
+## Pravidla po celou dobu
+
+- Nic nezveřejňuj bez mého souhlasu s přesným zněním.
+- Nic neplať, nezakládej za mě žádné účty a nevyplňuj hesla ani ověřovací kódy.
+- Nepřepisuj historii úložiště a nic nemaž bez mého souhlasu.
+- Na stránku nikdy nedávej nic citlivého (hesla, klíče, čísla účtů, soukromé údaje). Všechno, co tam je, je veřejné.
+- Když si něčím nejsi jistý, zeptej se. Když něco nejde, řekni to rovnou a navrhni jinou cestu.</pre>
+</main>
+<script>
+(function(){
+var t=document.getElementById("kopirovat"),p=document.getElementById("prompt"),cas;
+function hotovo(){t.textContent="Zkopírováno";t.className="ok";clearTimeout(cas);cas=setTimeout(function(){t.textContent="Zkopírovat prompt";t.className=""},2500)}
+function nahradni(){var a=document.createElement("textarea");a.value=p.textContent;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))hotovo()}catch(e){}document.body.removeChild(a)}
+t.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(hotovo,nahradni)}else{nahradni()}});
+})();
+</script>
+</body>
+</html>
