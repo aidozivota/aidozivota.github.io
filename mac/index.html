@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mac, který pracuje i zaklapnutý – AI do života</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#faf9f6;color:#1d1d1f;line-height:1.55}main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}h1{font-size:2.2rem;line-height:1.2;margin:0 0 .5rem}p{font-size:1.1rem;margin:0 0 1rem}a{color:#0b5cad}.pod{color:#5c5c61}.ramecek{background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1rem 1.15rem;margin:1.5rem 0}.ramecek p{margin:0;font-size:1rem}.ramecek p+p{margin-top:.6rem}button{font:inherit;font-weight:600;font-size:1.05rem;background:#1d1d1f;color:#fff;border:0;border-radius:10px;padding:.8rem 1.3rem;cursor:pointer;margin:.5rem 0 1rem}button.ok{background:#1a7f37}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.5;background:#fff;border:1px solid #dcdad3;border-radius:12px;padding:1.15rem;margin:0}ul{font-size:1.2rem;padding-left:1.2rem}.zpet{font-size:1rem;margin-bottom:1.5rem}@media (prefers-color-scheme:dark){body{background:#161618;color:#f2f2f2}a{color:#7db8ff}.pod{color:#a5a5ab}.ramecek,pre{background:#1f1f22;border-color:#3a3a3f}button{background:#f2f2f2;color:#161618}button.ok{background:#3fb950;color:#161618}}</style>
+</head>
+<body>
+<main>
+<p class="zpet"><a href="/">← AI do života</a></p>
+<h1>Mac, který pracuje i zaklapnutý</h1>
+<p class="pod">Prompt k videu z Instagramu @aidozivota</p>
+<div class="ramecek"><p><strong>Pro koho:</strong> Claude Code na Macu (aplikace Claude, záložka Code, nebo Terminál). Jen pro Mac.</p><p>Vychází z vlastního nastavení. Od nuly na cizím počítači zatím nezkoušeno. Zkopíruj prompt a vlož ho do Claude Code.</p></div>
+<button id="kopirovat" type="button">Zkopírovat prompt</button>
+<pre id="prompt">Chci, aby můj Mac dál pracoval, i když zaklapnu víko nebo od něj odejdu, protože na něm nechávám běžet dlouhé úlohy (například tebe). Zároveň chci mít jednoduchý způsob, jak to zase vypnout. Nejsem programátor. Mluv česky, jednoduše a bez odborných výrazů. Když musím něco udělat já, napiš mi přesně co a kam.
+
+## Krok 1: Nejdřív se mě zeptej
+
+Polož mi tyhle otázky (najednou, s navrženou odpovědí) a počkej na odpovědi:
+
+1. Mám notebook, nebo stolní Mac?
+2. Chci, aby neusínal pořád, nebo jen když si to zapnu kvůli konkrétní práci? (návrh: jen když si to zapnu)
+3. Bude při tom vždy na nabíječce, nebo i na baterii?
+4. Nosím ho zaklapnutý v tašce nebo v obalu?
+5. Chci ho při odchodu zamykat, aby se k němu nikdo nedostal?
+
+## Krok 2: Zjisti, jak je to teď
+
+- Podívej se na aktuální nastavení spánku (jen čtení, příkaz pmset -g) a řekni mi jednou větou, co se teď stane, když zaklapnu víko.
+- Podívej se do systémového záznamu, kolikrát se Mac za poslední dny sám uspal. Je to nejlepší důkaz, jestli je co řešit, a po změně podle toho poznáme, že zabrala.
+- Vysvětli mi krátce rozdíl: běžné „nespi“ (caffeinate) a nastavení „neusínat na nabíječce“ drží Mac vzhůru jen s otevřeným víkem. Při zaklapnutí víka bez připojeného monitoru Mac usne tak jako tak. Pomůže až úplné vypnutí spánku v systému.
+
+## Krok 3: Řekni mi rizika dřív, než cokoli změníš
+
+Než něco nastavíš, řekni mi srozumitelně:
+
+- Vypnutí platí i na baterii. Mac už sám neusne, takže když ho zapomenu na baterii, vybije se až do vypnutí a rozdělaná práce spadne.
+- Zaklapnutý notebook, který pracuje v tašce nebo v obalu, se může přehřát.
+- Apple tenhle způsob provozu oficiálně nepopisuje. Zaklapnutý notebook podporuje jen s nabíječkou a připojeným monitorem.
+- Nastavení samo nezmizí. Dokud ho nevypnu, Mac neusne nikdy.
+
+Zeptej se, jestli chci pokračovat, a počkej na „ano“.
+
+## Krok 4: Nastav to
+
+- Vypnutí spánku je systémové nastavení a chce heslo k počítači. Heslo zadávám já v Terminálu, ty ho nikdy nechtěj do rozhovoru a příkaz se sudo nespouštěj sám.
+- Připrav mi příkaz na vypnutí spánku (sudo pmset -a disablesleep 1) a hned i příkaz na návrat (sudo pmset -a disablesleep 0). Dej mi je každý zvlášť, ke zkopírování celé.
+- Řekni mi předem: když se Terminál po otevření na něco ptá (třeba hláškou s [y/n]), mám na to nejdřív odpovědět a příkaz vložit až potom. Jinak se první písmeno příkazu ztratí a Terminál napíše, že příkaz nezná. Když se to stane, stačí příkaz vložit znovu.
+- Při psaní hesla se v Terminálu nic nezobrazuje, ani tečky. To je v pořádku.
+- Po zadání ověř (jen čtením nastavení), že změna platí: ve výpisu pmset -g má být řádek SleepDisabled s hodnotou 1.
+- Udělej mi dva jednoduché přepínače „Nespi“ a „Spi normálně“, které spustím jedním kliknutím nebo krátkým slovem v Terminálu, a ukaž mi, jak poznám, který stav právě platí.
+- Když jsem v kroku 1 odpověděl, že to chci jen občas, připomeň mi, ať po skončení práce spánek zase zapnu.
+
+## Krok 5: Zamykání
+
+- Když chci Mac při odchodu zamykat, nauč mě zkratku pro zamčení obrazovky (Ctrl + Cmd + Q) a ověř, že je po probuzení obrazovky vyžadováno heslo. Zamčený Mac pracuje dál.
+
+## Krok 6: Zkouška
+
+- Spusť malou neškodnou úlohu, která každých 10 vteřin zapíše čas do souboru.
+- Požádej mě, ať na dvě minuty zaklapnu víko a pak ho otevřu.
+- Zkontroluj, že zápisy pokračovaly bez mezery, a řekni mi výsledek. Úlohu ukonči a zkušební soubor přesuň do Koše.
+- Když zápisy mají mezeru, řekni mi to na rovinu, nastavení vrať a navrhni, co zkusit dál. Netvrď, že to funguje, dokud to zkouška neukázala.
+
+## Krok 7: Na závěr
+
+Napiš mi tři věty: jak teď Mac při zaklapnutí reaguje, jak to jedním krokem vrátit a na co si dát pozor (baterie, teplo). Doporuč mi, ať se za pár dní zeptám, kolikrát se Mac od změny uspal.
+
+## Pravidla po celou dobu
+
+- Neměň žádné jiné nastavení systému než spánek.
+- Nic neinstaluj, pokud o to výslovně nepožádám.
+- Rozlišuj, co jsi nastavil a co je vyzkoušené. Vyzkoušené je jen to, co prošlo zkouškou.
+- Když se Mac po změně chová jinak, než má, vrať nastavení do původního stavu a řekni mi to.</pre>
+</main>
+<script>
+(function(){
+var t=document.getElementById("kopirovat"),p=document.getElementById("prompt"),cas;
+function hotovo(){t.textContent="Zkopírováno";t.className="ok";clearTimeout(cas);cas=setTimeout(function(){t.textContent="Zkopírovat prompt";t.className=""},2500)}
+function nahradni(){var a=document.createElement("textarea");a.value=p.textContent;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))hotovo()}catch(e){}document.body.removeChild(a)}
+t.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(hotovo,nahradni)}else{nahradni()}});
+})();
+</script>
+</body>
+</html>
